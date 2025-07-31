@@ -1,5 +1,10 @@
 from models.models import engine, Base, Usuario, Filme
 from sqlalchemy.orm import sessionmaker
+from flask import Flask
+from routes.index import bp
+
+app = Flask(__name__)
+app.register_blueprint(bp)
 
 Session = sessionmaker(bind=engine)
 session = Session()
@@ -25,10 +30,7 @@ def listar_users():
 def listar_filmes():
   filmes = session.query(Filme).all()
   for filme in filmes:
-    print(f'\nid: {filme.id}\ntitulo: {filme.titulo}\ngenero: {filme.genero}')  
-
-def read_user(id):
-  user =     
+    print(f'\nid: {filme.id}\ntitulo: {filme.titulo}\ngenero: {filme.genero}')    
 
 # UPDATE
 def update_user(id, new_nome=None, new_idade=None):
@@ -93,4 +95,5 @@ def main():
 
 if __name__ == "__main__":
   Base.metadata.create_all(engine)
-  main()
+  app.run(debug=True)
+  
