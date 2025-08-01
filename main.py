@@ -10,10 +10,7 @@ Session = sessionmaker(bind=engine)
 session = Session()
 
 # CREATE
-def create_user(nome, idade):
-  user = Usuario(nome=nome, idade=idade)
-  session.add(user)
-  session.commit()
+
 
 def create_filme(titulo, genero, user_id):
   filme = Filme(titulo=titulo, genero=genero, dono_id=user_id)
@@ -22,10 +19,7 @@ def create_filme(titulo, genero, user_id):
 
 
 # READ
-def listar_users():
-  users = session.query(Usuario).all()
-  for user in users:
-    print(f"\nid: {user.id}\nnome: {user.nome}\nidade: {user.idade}\n")
+
 
 def listar_filmes():
   filmes = session.query(Filme).all()
@@ -33,20 +27,6 @@ def listar_filmes():
     print(f'\nid: {filme.id}\ntitulo: {filme.titulo}\ngenero: {filme.genero}')    
 
 # UPDATE
-def update_user(id, new_nome=None, new_idade=None):
-  user = session.query(Usuario).filter_by(id=id).first()
-  if user:
-    if new_nome:
-      user.nome = new_nome
-
-    if new_idade:
-      user.idade = new_idade  
-
-    session.commit()  
-    print(f'usuario de id: {id}, atualizado com sucesso')
-
-  else:
-    print('usuario não encontrado')
 
 
 def update_filme(id, new_titulo=None, new_genero=None):
@@ -64,17 +44,6 @@ def update_filme(id, new_titulo=None, new_genero=None):
     print('Filme não encontrado')    
 
 # DELETE
-def delete_user(nome):
-  user = session.query(Usuario).filter_by(nome=nome).first()  
-
-  if user:
-    session.delete(user)
-    session.commit()
-    print('usuario deletado')    
-
-  else:
-    print('usuario não encontrado ')
-
 def delete_filme(titulo):
   filme = session.query(Filme).filter_by(titulo=titulo).first()
   if filme:

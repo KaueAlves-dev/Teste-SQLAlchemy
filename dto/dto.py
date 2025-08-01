@@ -2,7 +2,7 @@ from models.models import Usuario, Filme
 
 class UsuarioDTO():
 
-  def __init__(self, nome: str, idade: int, id: int = None):
+  def __init__(self, nome: str = None, idade: int = None, id: int = None):
     self.id = id
     self.nome = nome
     self.idade = idade
@@ -13,7 +13,7 @@ class UsuarioDTO():
   
   @classmethod
   def from_dict(cls, data: dict):
-    return cls(data['nome'], data['idade'], data.get('id', None))
+    return cls(data.get('nome', None), data.get('idade', None), data.get('id', None))
   
   def to_dict(self):
     return {
