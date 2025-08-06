@@ -2,12 +2,20 @@ from models.models import engine, Base, Usuario, Filme
 from sqlalchemy.orm import sessionmaker
 from flask import Flask
 from routes.index import bp
+from flask_jwt_extended import JWTManager
 
+jwt = JWTManager()
 app = Flask(__name__)
+
+app.config["JWT_SECRET_KEY"] = "minha-chave-secreta"
+
+jwt.init_app(app)
+
 app.register_blueprint(bp)
 
 Session = sessionmaker(bind=engine)
 session = Session()
+
 
 # CREATE
 
@@ -55,11 +63,7 @@ def delete_filme(titulo):
     print('filme não encontrado ') 
 
 def main():
-
-  create_user('kaue', 20)
-  listar_users()
-  update_user(1, 'kaue alves')
-  listar_users()
+  pass
     
 
 if __name__ == "__main__":

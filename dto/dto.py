@@ -1,4 +1,4 @@
-from models.models import Usuario, Filme
+from models.models import Usuario, Filme, LoginModel
 
 class UsuarioDTO():
 
@@ -21,6 +21,28 @@ class UsuarioDTO():
             'nome': self.nome,
             'idade': self.idade
     }
+  
+class LoginDTO():
+
+  def __init__(self, nome: str = None, senha: int = None, id: int = None):
+    self.id = id
+    self.nome = nome
+    self.senha = senha
+
+  @classmethod
+  def from_model(cls, user: LoginModel):
+    return cls(user.nome, user.senha, user.id)
+  
+  @classmethod
+  def from_dict(cls, data: dict):
+    return cls(data.get('nome', None), data.get('senha', None), data.get('id', None))
+  
+  def to_dict(self):
+    return {
+            'id': self.id,
+            'nome': self.nome,
+            'senha': self.senha
+    }  
   
 class FilmeDTO():
 

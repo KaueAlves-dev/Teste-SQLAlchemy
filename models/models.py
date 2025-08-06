@@ -32,6 +32,11 @@ class Filme(Base):
   dono = relationship("Usuario", back_populates="filmes")
 
 
+class LoginModel(Base):
+  __tablename__= 'login-users'
 
+  id = Column(Integer, primary_key=True, autoincrement=True)
+  nome = Column(String, nullable=False)
+  senha = Column(String, nullable=False)
 
 
